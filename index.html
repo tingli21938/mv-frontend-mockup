@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cohere · Model Vaults Onboarding Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top nav -->
+    <header class="topnav">
+      <div class="brand">
+        <img class="brand-mark" src="cohere-mark.svg" width="28" height="28" alt="" />
+        <span class="brand-text">cohere <span class="brand-sub">dashboard</span></span>
+      </div>
+      <nav class="top-links">
+        <a href="#">Dashboard</a>
+        <a href="#">Playground</a>
+        <a href="#">Docs</a>
+        <a href="#">Community</a>
+        <button class="avatar" aria-label="Profile">T</button>
+      </nav>
+    </header>
+
+    <div class="shell">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="nav-group">
+          <div class="nav-label">Platform</div>
+          <a class="nav-item" href="#">Dashboard</a>
+          <a class="nav-item" href="#">Playground</a>
+          <a class="nav-item" href="#">Datasets</a>
+          <a class="nav-item" href="#">API Keys</a>
+          <a class="nav-item active" href="#" data-go="list">
+            Vaults <span class="dot"></span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Settings</div>
+          <a class="nav-item" href="#">Team</a>
+          <a class="nav-item" href="#">Billing &amp; Usage</a>
+          <a class="nav-item" href="#">Data Controls</a>
+          <a class="nav-item" href="#">Profile</a>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <!-- SCREEN 1: Vault list (empty until created) -->
+        <section class="screen" id="screen-list" data-screen="list">
+          <div class="page-header">
+            <div>
+              <h1>Model Vaults</h1>
+            </div>
+            <button class="btn btn-primary btn-split" type="button" data-go="create">
+              <span class="btn-icon" aria-hidden="true">+</span>
+              <span>New Vault</span>
+            </button>
+          </div>
+
+          <div class="edu-panel" id="edu-panel" data-collapsed="false">
+            <button
+              type="button"
+              class="edu-toggle"
+              id="edu-toggle"
+              aria-expanded="true"
+              aria-controls="edu-body"
+            >
+              <span class="edu-toggle-main">
+                <span class="edu-toggle-title">What is a Vault?</span>
+                <span class="edu-toggle-summary">
+                  Single-tenant model hosting — dedicated compute with a private API URL.
+                </span>
+              </span>
+              <span class="edu-toggle-action" id="edu-toggle-label">Hide</span>
+            </button>
+
+            <div class="edu-body" id="edu-body">
+              <p class="lede edu-lede">
+                A Vault is <strong>single-tenant model hosting</strong> — dedicated compute for your org,
+                isolated from shared endpoints, with a private API URL Cohere manages for you.
+              </p>
+              <div class="edu-strip">
+                <div class="edu-card">
+                  <div class="edu-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="edu-kicker">What you get</div>
+                  <h3>Dedicated capacity</h3>
+                  <p>Models run on isolated replicas sized for your traffic — not shared multi-tenant endpoints.</p>
+                </div>
+                <div class="edu-card">
+                  <div class="edu-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="edu-kicker">How you’re billed</div>
+                  <h3>By replica-hour</h3>
+                  <p>Cost = replicas × hours × rate. You’ll see a live estimate before you create anything.</p>
+                </div>
+                <div class="edu-card">
+                  <div class="edu-icon edu-icon-trial" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 3h10v4a5 5 0 01-10 0V3z" stroke="currentColor" stroke-width="1.6"/><path d="M9 14v7M15 14v7M8 21h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="edu-kicker">Free trial</div>
+                  <h3>7 days from first vault</h3>
+                  <p>Create as many vaults as you want during the week. Trial ends one week after your first vault is created.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2>Vaults</h2>
+
+            <div id="vaults-empty" class="empty-state card">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>No vaults yet</h3>
+              <p>Create your first single-tenant vault to get a private API URL and dedicated model capacity.</p>
+              <button class="btn btn-primary btn-split" type="button" data-go="create">
+                <span class="btn-icon" aria-hidden="true">+</span>
+                <span>Create your first vault</span>
+              </button>
+            </div>
+
+            <div id="vaults-populated" class="hidden">
+              <div id="vaults-list" class="vaults-list"></div>
+            </div>
+          </div>
+
+          <div class="section-block hidden" id="usage-section">
+            <div class="section-title-row">
+              <h2>Usage <button class="info-btn" title="During trial, amounts are estimated commercial value — not charges.">i</button></h2>
+              <span class="subtle">Last 30 days · All vaults</span>
+            </div>
+            <div class="usage-panel">
+              <div class="usage-stat">
+                <div class="usage-value">0 hrs</div>
+                <div class="usage-label">Replica hours</div>
+              </div>
+              <div class="usage-divider"></div>
+              <div class="usage-stat">
+                <div class="usage-value" id="list-usage-cost">$0.00</div>
+                <div class="usage-label" id="list-usage-label">Estimated value <span class="pill-soft">Trial · not billed</span></div>
+              </div>
+              <div class="usage-aside">
+                <div class="bill-status">
+                  <span class="bill-dot"></span>
+                  Amount due: <strong id="list-amount-due">$0.00</strong>
+                </div>
+                <div class="subtle" id="list-usage-aside">1 vault · No payment method on file</div>
+              </div>
+            </div>
+            <div class="trial-ending-banner hidden" id="list-trial-banner">
+              <div class="trial-ending-copy">
+                <span class="badge badge-trial">TRIAL</span>
+                <div>
+                  <strong id="list-trial-banner-title">Your trial is ending soon</strong>
+                  <p id="list-trial-banner-body">Add a credit card to keep your vaults running after the trial ends.</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="list-add-card-btn">Add credit card</button>
+            </div>
+          </div>
+
+          <p class="demo-controls">
+            <span class="subtle">Demo clock:</span>
+            <button type="button" class="chip-toggle is-on" id="mode-trial" data-billing-mode="trial">During trial week</button>
+            <button type="button" class="chip-toggle" id="mode-paid" data-billing-mode="paid">After trial ended</button>
+            <span class="subtle hidden" id="demo-reset-wrap">
+              · <button type="button" class="linkish" id="reset-demo">Reset all vaults</button>
+            </span>
+          </p>
+        </section>
+
+        <!-- SCREEN 4: Vault detail -->
+        <section class="screen hidden" id="screen-detail" data-screen="detail">
+          <button class="back-link" type="button" data-go="list">‹ Back to Vaults</button>
+
+          <div class="detail-header">
+            <h1 class="detail-title">
+              <span id="detail-vault-name">vault</span>
+              <span class="version-pill">V1</span>
+            </h1>
+            <div class="detail-actions">
+              <button class="btn btn-monitor" data-go="monitor" type="button">Monitoring</button>
+              <button class="btn btn-monitor-icon" data-go="monitor" type="button" aria-label="Open monitoring">
+                <span class="ext" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-meta card">
+            <div class="detail-meta-row">
+              <span class="meta-label">ID</span>
+              <span class="meta-value mono">
+                <span id="detail-vault-id">—</span>
+                <button type="button" class="icon-btn" title="Copy ID" aria-label="Copy ID">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V5a2 2 0 012-2h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </button>
+              </span>
+            </div>
+            <div class="detail-meta-row">
+              <span class="meta-label">URL</span>
+              <span class="meta-value mono">
+                <span id="detail-vault-url">—</span>
+                <button type="button" class="icon-btn" title="Copy URL" aria-label="Copy URL">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V5a2 2 0 012-2h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </button>
+              </span>
+            </div>
+            <div class="detail-meta-row">
+              <span class="meta-label">Status</span>
+              <span class="badge badge-ready">READY</span>
+            </div>
+            <div class="detail-meta-row">
+              <span class="meta-label">Created</span>
+              <span class="meta-value" id="detail-created">—</span>
+            </div>
+            <div class="detail-meta-row">
+              <span class="meta-label">Last updated</span>
+              <span class="meta-value" id="detail-updated">—</span>
+            </div>
+            <div class="detail-meta-row">
+              <span class="meta-label">Description</span>
+              <span class="meta-value">
+                <span id="detail-desc">No description</span>
+                <button type="button" class="icon-btn" title="Edit description" aria-label="Edit description">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 00-3-3L5 17v3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 7.5l3 3" stroke="currentColor" stroke-width="1.6"/></svg>
+                </button>
+              </span>
+            </div>
+            <div class="detail-meta-row detail-meta-trial" id="detail-billing-row">
+              <span class="badge badge-trial" id="detail-billing-badge">TRIAL</span>
+              <span class="meta-value" id="detail-trial-ends">Trial ends —</span>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2>Models</h2>
+            <div class="table-wrap card">
+              <table class="models-table">
+                <thead>
+                  <tr>
+                    <th>Model family</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Updated</th>
+                    <th>
+                      Min replicas
+                      <span class="tip" tabindex="0">?
+                        <span class="tip-bubble">Always-on capacity — your price floor. Billed even when idle.</span>
+                      </span>
+                    </th>
+                    <th>
+                      Max replicas
+                      <span class="tip" tabindex="0">?
+                        <span class="tip-bubble">Autoscaling ceiling. Spikes can add replicas up to this number and raise cost for those hours.</span>
+                      </span>
+                    </th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td id="detail-model-family">—</td>
+                    <td class="mono" id="detail-model-name">—</td>
+                    <td><span class="badge badge-ready">READY</span></td>
+                    <td id="detail-model-created">—</td>
+                    <td id="detail-model-updated">—</td>
+                    <td id="detail-min-rep">1</td>
+                    <td id="detail-max-rep">1</td>
+                    <td>
+                      <button type="button" class="icon-btn" title="Model settings" aria-label="Model settings">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-actions">
+              <button class="btn btn-danger-ghost" type="button" id="delete-vault-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M8 7l1 12h6l1-12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Delete Vault
+              </button>
+              <button class="btn btn-primary btn-split btn-split-end" type="button">
+                <span>Add model</span>
+                <span class="btn-icon" aria-hidden="true">+</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-title-row">
+              <h2>
+                Usage
+                <button class="info-btn" title="On trial with no payment method, estimated value is not billed. Amount due stays $0.">i</button>
+              </h2>
+            </div>
+            <div class="usage-panel detail-usage">
+              <div class="usage-stat">
+                <div class="usage-label">Total Replica Hours</div>
+                <div class="usage-value">0 hrs</div>
+              </div>
+              <div class="usage-divider"></div>
+              <div class="usage-stat">
+                <div class="usage-label">Estimated value <span class="pill-soft">Not billed</span></div>
+                <div class="usage-value">$0.00</div>
+              </div>
+              <div class="usage-divider"></div>
+              <div class="usage-stat">
+                <div class="usage-label">Models</div>
+                <div class="usage-value">1</div>
+              </div>
+            </div>
+            <div class="trial-ending-banner hidden" id="detail-trial-banner">
+              <div class="trial-ending-copy">
+                <span class="badge badge-trial">TRIAL</span>
+                <div>
+                  <strong id="detail-trial-banner-title">Your trial is ending soon</strong>
+                  <p id="detail-trial-banner-body">Add a credit card to continue using this vault after the trial ends.</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="detail-add-card-btn">Add credit card</button>
+            </div>
+            <h3 class="usage-by-title">Usage by Model</h3>
+            <div class="usage-by-model">
+              <div class="ubm-row">
+                <span id="detail-usage-model">—</span>
+                <span class="mono" id="detail-usage-breakdown">0 hrs&nbsp;&nbsp;$0.00&nbsp;&nbsp;@ $5.00/hr</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 5: Monitoring explained -->
+        <section class="screen hidden" id="screen-monitor" data-screen="monitor">
+          <button class="back-link" type="button" data-go="detail" id="monitor-back">‹ Back to vault</button>
+
+          <div class="page-header">
+            <div>
+              <h1>Monitoring</h1>
+              <p class="lede">
+                Opens Cohere’s observability dashboard for this vault — latency, errors, and replica health
+                for your dedicated endpoints.
+              </p>
+            </div>
+          </div>
+
+          <div class="monitor-grid">
+            <div class="card monitor-hero">
+              <div class="edu-kicker">What Monitoring covers</div>
+              <ul class="monitor-list">
+                <li><strong>Request latency</strong> — p50 / p95 / p99 for each model endpoint</li>
+                <li><strong>Error rates</strong> — 4xx / 5xx and timeout trends</li>
+                <li><strong>Replica health</strong> — ready vs. scaling, CPU / memory pressure</li>
+                <li><strong>Throughput</strong> — requests per minute against your capacity</li>
+              </ul>
+              <p class="estimate-note">
+                This is operational telemetry for your single-tenant vault — separate from Billing &amp; Usage,
+                which tracks replica-hours and cost.
+              </p>
+              <button class="btn btn-monitor" type="button">
+                Open monitoring dashboard
+                <span class="ext">↗</span>
+              </button>
+            </div>
+
+            <div class="card faux-charts">
+              <div class="chart-block">
+                <div class="chart-label">Latency · p95 (last 24h)</div>
+                <div class="chart-bars" aria-hidden="true">
+                  <i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i>
+                  <i style="--h:62%"></i><i style="--h:50%"></i><i style="--h:70%"></i>
+                  <i style="--h:58%"></i><i style="--h:45%"></i>
+                </div>
+              </div>
+              <div class="chart-block">
+                <div class="chart-label">Error rate</div>
+                <div class="big soft">0.12%</div>
+              </div>
+              <div class="chart-block">
+                <div class="chart-label">Replicas ready</div>
+                <div class="big soft">1 / 1</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- New Vault modal overlay -->
+  <div id="new-vault-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel modal-panel-compact" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">New Vault</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <p class="modal-step-label" id="modal-step-label">Step 1 of 2</p>
+
+      <!-- Step 1: Configure -->
+      <div class="modal-step" data-modal-step="configure">
+        <p class="modal-intro">
+          Name your vault and pick a model. The name becomes part of your private API URL.
+        </p>
+
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input id="vault-name" type="text" value="" placeholder="your-vault-name" maxlength="20" autocomplete="off" />
+          <span class="hint">Lowercase letters, numbers, and hyphens only. Max 20 characters.</span>
+          <span class="field-error hidden" id="vault-name-error">Enter a valid name (lowercase letters, numbers, hyphens).</span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Description <span class="optional">(optional)</span></span>
+          <textarea id="vault-desc" rows="2" placeholder="What is this vault for?" maxlength="512"></textarea>
+          <div class="field-footer">
+            <span></span>
+            <span class="char-count" id="desc-count">0/512</span>
+          </div>
+        </label>
+
+        <div class="models-block">
+          <h3 class="models-title">Models</h3>
+          <div class="model-row">
+            <label>
+              <span class="field-label">Model type</span>
+              <select id="model-type">
+                <option>Rerank</option>
+                <option>Embed</option>
+                <option>Generate</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">
+                Model name
+                <span class="tip" tabindex="0">?
+                  <span class="tip-bubble tip-wide">
+                    <strong>M (Medium)</strong> — balanced latency &amp; cost.<br />
+                    <strong>L (Large)</strong> — higher throughput, higher $/hr.
+                  </span>
+                </span>
+              </span>
+              <select id="model-name">
+                <option value="m" data-rate="5">Rerank v4.0 Fast — M</option>
+                <option value="l" data-rate="9">Rerank v4.0 Fast — L</option>
+                <option value="m" data-rate="5">Rerank v4.0 Pro — M</option>
+                <option value="l" data-rate="9">Rerank v4.0 Pro — L</option>
+                <option value="m" data-rate="5">Rerank v3.5 — M</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">
+                Min
+                <span class="tip" tabindex="0">?
+                  <span class="tip-bubble" id="min-rep-tip">
+                    Always-on replicas — your price floor (<span id="rep-floor-copy">$5.00/hr</span>).
+                  </span>
+                </span>
+              </span>
+              <input id="min-rep" type="number" min="1" max="10" value="1" />
+            </label>
+            <label>
+              <span class="field-label">
+                Max
+                <span class="tip" tabindex="0">?
+                  <span class="tip-bubble" id="max-rep-tip">
+                    Autoscaling ceiling. Spikes can raise cost up to this many replicas.
+                  </span>
+                </span>
+              </span>
+              <input id="max-rep" type="number" min="1" max="10" value="1" />
+            </label>
+          </div>
+        </div>
+
+        <div class="cost-strip" id="cost-strip">
+          <div class="cost-strip-main">
+            <span class="cost-strip-label">Est. cost</span>
+            <strong id="est-hour">$5.00/hr</strong>
+            <span class="cost-strip-muted" id="est-peak-wrap">floor</span>
+          </div>
+          <div class="cost-strip-sub" id="est-note">
+            7-day trial · not charged · ~$3,600/mo if left on 24/7 after trial
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+          <button class="btn btn-primary btn-split-end" type="button" id="continue-trial-btn">
+            <span>Continue</span>
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Confirm (trial OR billing, depending on account) -->
+      <div class="modal-step hidden" data-modal-step="confirm">
+        <div id="confirm-trial">
+          <p class="modal-intro">
+            You’re in a free trial week. Create as many vaults as you want until the trial ends.
+          </p>
+
+          <div class="trial-summary">
+            <div><span class="subtle">Vault</span> <strong class="summary-name">your-vault</strong></div>
+            <div><span class="subtle">Model</span> <strong class="summary-model">—</strong></div>
+            <div>
+              <span class="subtle">Est. cost</span>
+              <strong class="summary-hour">$5.00/hr</strong>
+              <span class="pill-soft">$0 billed on trial</span>
+            </div>
+            <div><span class="subtle">Trial</span> <strong id="trial-window-copy">Ends 7 days after your first vault</strong></div>
+          </div>
+
+          <ul class="trial-terms trial-terms-compact">
+            <li><strong>One shared trial week</strong> — starts when you create your first vault</li>
+            <li><strong>Unlimited vaults during the week</strong> — all covered until the trial ends</li>
+            <li><strong>Usage tracked, not charged</strong> — vaults pause at trial end unless you add billing</li>
+          </ul>
+
+          <p class="hint" id="trial-duration-copy">Trial ends 7 days after your first vault is created.</p>
+
+          <label class="check-row">
+            <input type="checkbox" id="confirm-ack-trial" />
+            <span>I understand I won’t be charged during the trial week, and vaults pause when it ends unless I add billing.</span>
+          </label>
+        </div>
+
+        <div id="confirm-paid" class="hidden">
+          <p class="modal-intro">
+            Your trial week has ended. New vaults require billing confirmation.
+          </p>
+
+          <div class="trial-summary">
+            <div><span class="subtle">Vault</span> <strong class="summary-name">your-vault</strong></div>
+            <div><span class="subtle">Model</span> <strong class="summary-model">—</strong></div>
+            <div>
+              <span class="subtle">Est. cost</span>
+              <strong class="summary-hour">$5.00/hr</strong>
+              <span class="pill-warn">Billed hourly</span>
+            </div>
+            <div><span class="subtle">Payment</span> <strong>Card on file · ••4242</strong></div>
+          </div>
+
+          <ul class="trial-terms trial-terms-compact">
+            <li><strong>Billed per replica-hour</strong> — floor runs continuously; max can raise the bill during spikes</li>
+            <li><strong>Charges start when the vault is Ready</strong> — cancel anytime from the vault page</li>
+            <li><strong>Trial already used</strong> — it ended one week after your first vault was created</li>
+          </ul>
+
+          <label class="check-row">
+            <input type="checkbox" id="confirm-ack-paid" />
+            <span>I agree to be billed at the estimated hourly rate for as long as this vault is running.</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-ghost" type="button" id="back-to-configure">Back</button>
+          <button class="btn btn-primary btn-split-end" type="button" id="create-vault-btn" disabled>
+            <span>Create Vault</span>
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
